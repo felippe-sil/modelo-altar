@@ -1,0 +1,9 @@
+/* base do filme: tela 1080x1920, planos, sombra e flash (a legenda do modelo está toda no estilo.css) */
+* { box-sizing:border-box; }
+html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#main { position:absolute; inset:0; overflow:hidden; background:#000; perspective:1600px; }
+.shot, .cam, .zoom { position:absolute; inset:0; }
+.shot { overflow:hidden; backface-visibility:hidden; }
+.shot video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 75%, rgba(0,0,0,.2) 100%); }
+#flash { position:absolute; inset:0; background:#fff; opacity:0; }

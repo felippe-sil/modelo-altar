@@ -1,0 +1,80 @@
+/* MODELO 20 ALTAR (aprovado 11/12) · estilo referência · painel de fontes, cores e tamanhos */
+@font-face { font-family: "RT Anton"; src: url("fonts/Anton.ttf"); }
+@font-face { font-family: "RT Jersey"; src: url("fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "RT Helv"; src: url("fonts/InterDisplay.ttf"); font-weight: 100 900; }
+:root {
+  --rt-verm: #ff2222;                      /* vermelho do destaque */
+  --rt-brilho: 0 0 6px rgba(255,40,40,.95), 0 0 22px rgba(255,0,0,.75), 0 0 52px rgba(255,0,0,.45);
+  --rt-sombra: 0 2px 12px rgba(0,0,0,.45); /* sombra leve do branco */
+  --rt-anel: .028em 0 #fff, -.028em 0 #fff, 0 .028em #fff, 0 -.028em #fff, .02em .02em #fff, -.02em .02em #fff, .02em -.02em #fff, -.02em -.02em #fff;   /* engorda e arredonda o branco (Alemão 10/12: "meio arredondadinhas") */
+  --rt-brilho-branco: 0 0 5px rgba(255,255,255,.55), 0 0 16px rgba(255,255,255,.32), 0 0 40px rgba(255,255,255,.18);   /* halation do branco (Alemão 10/12) */
+  --rt-corr: 66px;                         /* E3 corrida minúscula */
+  --rt-pilha: 46px;                        /* E4 pilha caixa alta */
+  --rt-apoio: 44px;                        /* E2 apoio colado no destaque */
+  --rt-esp: 56px;                          /* E10 frase espaçada */
+}
+#rt { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.rtb { position:absolute; color:#fff; font-family:"RT Helv", Arial, sans-serif; font-weight:700; text-shadow:var(--rt-anel), var(--rt-sombra), var(--rt-brilho-branco); }
+.rtb .rtl { white-space:nowrap; }
+.rtw { display:inline-block; filter:blur(calc(var(--b, 0px) + .9px)); }   /* branco macio, cantos arredondados */
+.chave .rtw, .rten .rtw { filter:blur(var(--b, 0px)); }
+.rtc { display:inline-block; white-space:pre; }
+
+/* E3 corrida e E6 embaralhado: minúscula, letras e linhas coladas */
+.rtb.corr { font-size:var(--rt-corr); letter-spacing:-.065em; line-height:.9; }
+/* E4 pilha caixa alta pequena */
+.rtb.pilha { font-size:var(--rt-pilha); letter-spacing:-.09em; line-height:.92; text-transform:uppercase; }
+.rtb.esq { left:100px; text-align:left; }
+.rtb.dir { right:140px; text-align:right; }   /* coluna dos botões do app: até x 940 */
+.rtb.meio { left:0; right:0; text-align:center; }
+
+/* E1 destaque vermelho + E2 apoio */
+.rtb.dest, .rtb.esp { left:0; right:0; display:flex; flex-direction:column; align-items:center; transform:translateY(-50%); }
+.rtbig { font-family:"RT Anton", Impact, sans-serif; color:var(--rt-verm); line-height:.86; letter-spacing:-.005em; text-shadow:var(--rt-brilho); white-space:nowrap; filter:blur(.5px); }
+.rtcol { display:inline-block; }
+.rtcx { position:relative; }   /* caixa = largura da palavra grande; o apoio se prende nas pontas dela */
+.rtap { position:absolute; white-space:nowrap; letter-spacing:-.09em; line-height:.92; }
+.rtap.antes { bottom:100%; left:0; text-align:left; }
+.rtap.antes.centro { left:50%; transform:translateX(-50%); text-align:center; }
+.rtap.depois { top:100%; right:0; text-align:right; }
+.rtap.depois.centro { right:auto; left:50%; transform:translateX(-50%); text-align:center; }
+.rtbig.revela { filter:blur(calc(var(--b, 0px) + .5px)); }
+/* legenda pequena de plano aberto */
+.rtb.peq { transform:translateY(-50%); letter-spacing:-.09em; line-height:.92; }
+.rtb.peq .chave { font-family:"RT Anton", Impact, sans-serif; font-weight:400; color:var(--rt-verm); line-height:.86; letter-spacing:-.005em; text-shadow:var(--rt-brilho); filter:blur(.5px); }
+
+/* E10 frase espaçada na frente do destaque */
+.rtb.esp { display:grid; place-items:center; }
+.rtb.esp > * { grid-area:1/1; }
+.rtesp { font-size:var(--rt-esp); letter-spacing:.45em; margin-right:-.45em; white-space:nowrap; z-index:2; }
+.rtbig.atras { z-index:1; }
+
+/* E8 pixelada */
+.rtpix { position:absolute; font-family:"RT Jersey", monospace; line-height:1; color:#fff; white-space:pre; text-shadow:var(--rt-brilho-branco); filter:drop-shadow(0 2px 8px rgba(0,0,0,.4)); }
+
+/* E9 faixa vermelha desfocada */
+.rtfaixa { position:absolute; left:160px; width:760px; height:180px; z-index:4; background:var(--rt-verm); filter:blur(26px); mix-blend-mode:screen; }
+
+/* E7 preto e branco: só a imagem */
+.rtpb { position:absolute; inset:0; z-index:3; backdrop-filter:grayscale(1) contrast(1.15) brightness(.95); -webkit-backdrop-filter:grayscale(1) contrast(1.15) brightness(.95); }
+
+/* texto atrás da pessoa (E8 tras): fundo e recorte em imagem do mesmo quadro, por cima do vídeo e abaixo da legenda */
+.rtplate, .rtcut { position:absolute; left:0; top:0; width:1080px; height:1920px; visibility:hidden; z-index:2; pointer-events:none; }
+.rttras { position:absolute; inset:0; z-index:2; pointer-events:none; }
+
+/* apoio por cima do destaque (lados / cantos) */
+.rtb .rtap.livre { top:auto; bottom:auto; left:auto; right:auto; transform:none; text-align:left; }
+.rtb .rtap.livre.dir { text-align:right; }
+/* E6 escadinha decifrando */
+.rtb.escada { font-size:76px; line-height:.95; letter-spacing:-.065em; }
+/* E11 tradução */
+.rtb.trad { line-height:.92; }
+.rtb.tdir { text-align:right; } .rtb.tesq { text-align:left; } .rtb.tmeio { transform:translateX(-50%); text-align:center; }
+.rtpt { font-size:86px; letter-spacing:-.065em; }
+.rten { font-size:56px; color:var(--rt-verm); letter-spacing:-.05em; text-shadow:var(--rt-brilho); margin-top:-4px; }
+/* legenda simples no meio */
+.rtb.simp { left:100px; right:140px; text-align:center; font-size:80px; letter-spacing:-.065em; line-height:1; white-space:nowrap; }
+/* E12 bloco encaixado */
+.rtcxin { position:absolute; inset:0; }
+.rtcxin > .rtbig, .rtcxin > .rtfl { position:absolute; white-space:nowrap; }
+.rtcxin > .rtfl { letter-spacing:-.09em; }
